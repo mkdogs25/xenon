@@ -303,6 +303,8 @@ jobs:
           ref: ${{ github.sha }}
           path: helium-chromium
           submodules: false
+      - name: Check Xenon packaging adapter
+        run: python3 -m py_compile helium-chromium/.github/scripts/xenonize-linux-packaging.py
       - name: Apply Xenon package branding
         run: python3 helium-chromium/.github/scripts/xenonize-linux-packaging.py
       - name: Package Xenon AppImage and tarball
