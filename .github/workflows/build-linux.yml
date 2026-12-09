@@ -48,7 +48,7 @@ jobs:
       - name: Upload builder image
         uses: actions/upload-artifact@v4
         with:
-          name: docker-image-x64
+          name: docker-image-x86_64
           path: /tmp/chromium-builder.tar
           retention-days: 1
       - name: Prepare Chromium source and GN configuration
