@@ -91,10 +91,11 @@ def main() -> None:
 
     action = read(".github/actions/package/action.yml")
     action = action.replace(
-        "Package Helium as AppImage and tar.xz, upload artifacts",
+        "Package Xenon as AppImage and tar.xz, upload artifacts",
         "Package Xenon as AppImage and tar.xz, upload artifacts",
     )
     action = action.replace("MAKE_DEB: 1", "MAKE_DEB: 0")
+    action = action.replace("Package and sign AppImage with Docker", "Package Xenon AppImage with Docker")
     action = action.replace(
         "bash ./package/docker-package.sh --sign",
         "bash ./package/docker-package.sh",
