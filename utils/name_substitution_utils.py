@@ -16,6 +16,8 @@ REPLACEMENT_REGEXES_STR = [
     # main replacement(s)
     (r'(\b)chrome://', r'\1xenon://'),
     (r'(?:Google )?Chrom(e|ium)(?!\w)', r'Xenon'),
+    (r'(\b)helium://', r'\1xenon://'),
+    (r'\bHelium\b', r'Xenon'),
 
     # post-replacement cleanup
     (r'((?:Google )?Chrom(e|ium))_unreplace', r'\1'),
