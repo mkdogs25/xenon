@@ -1,0 +1,313 @@
+name: Build Xenon for Linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: GitHub Actions runner image
+        required: false
+        default: ubuntu-latest
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  ARCH: x86_64
+
+jobs:
+  prepare:
+    name: Prepare Chromium build
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - name: Check out Linux build system
+        uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - name: Check out Xenon source and patches
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build and cache Chromium builder image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./docker
+          file: ./docker/build.Dockerfile
+          tags: chromium-builder:trixie-slim
+          outputs: type=docker,dest=/tmp/chromium-builder.tar
+          cache-from: type=gha
+          cache-to: type=gha,mode=max,ignore-error=true
+      - name: Upload builder image
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-image-x64
+          path: /tmp/chromium-builder.tar
+          retention-days: 1
+      - name: Prepare Chromium source and GN configuration
+        id: build
+        uses: ./.github/actions/build
+        with:
+          prepare-only: true
+
+  build_part_01:
+    name: Compile Chromium (part 1/10)
+    needs: prepare
+    if: needs.prepare.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_02:
+    name: Compile Chromium (part 2/10)
+    needs: build_part_01
+    if: needs.build_part_01.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_03:
+    name: Compile Chromium (part 3/10)
+    needs: build_part_02
+    if: needs.build_part_02.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_04:
+    name: Compile Chromium (part 4/10)
+    needs: build_part_03
+    if: needs.build_part_03.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_05:
+    name: Compile Chromium (part 5/10)
+    needs: build_part_04
+    if: needs.build_part_04.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_06:
+    name: Compile Chromium (part 6/10)
+    needs: build_part_05
+    if: needs.build_part_05.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_07:
+    name: Compile Chromium (part 7/10)
+    needs: build_part_06
+    if: needs.build_part_06.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_08:
+    name: Compile Chromium (part 8/10)
+    needs: build_part_07
+    if: needs.build_part_07.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_09:
+    name: Compile Chromium (part 9/10)
+    needs: build_part_08
+    if: needs.build_part_08.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_10:
+    name: Compile Chromium (final part)
+    needs: build_part_09
+    if: needs.build_part_09.outputs.status == 'running'
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - uses: ./.github/actions/build
+        with:
+          final: true
+
+  package:
+    name: Package Xenon AppImage and tarball
+    needs: build_part_10
+    if: ${{ !cancelled() && !failure() && needs.build_part_10.result == 'success' }}
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: 06097161ed8de8502f82d49afbacfa78f259da76
+          path: .
+          submodules: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: helium-chromium
+          submodules: false
+      - name: Package AppImage, tarball, and Debian package
+        uses: ./.github/actions/package
+        with:
+          private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
