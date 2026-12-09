@@ -22,6 +22,8 @@ def replacement_sanity():
     """Sanity check to ensure replacement regexes are working as intended"""
     before_after = [
         ('chrome://about', 'xenon://about'),
+        ('helium://about', 'xenon://about'),
+        ('Helium Browser', 'Xenon Browser'),
 undefined        ('Chrome Root Program', 'Chrome Root Program'),
         (' Chrome  ', ' Xenon  '),
         ('Chrome Web Store', 'Chrome Web Store'),
