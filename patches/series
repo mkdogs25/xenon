@@ -307,6 +307,7 @@ helium/ui/layout-provider.patch
 helium/ui/update-cr-components.patch
 helium/ui/always-use-better-ntp.patch
 helium/ui/clean-new-tab-page.patch
+xenon/ui/ntp-clock.patch
 xenon/ui/ntp-searchbox.patch
 xenon/ui/ntp-accent-foundation.patch
 xenon/ui/spaces-labels.patch
