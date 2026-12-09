@@ -14,6 +14,11 @@ def write(path: str, content: str) -> None:
     (ROOT / path).write_text(content, encoding="utf-8")
 
 
+def write_executable(path: str, content: str) -> None:
+    write(path, content)
+    (ROOT / path).chmod(0o755)
+
+
 def replace_all(path: str, replacements: list[tuple[str, str]]) -> str:
     content = read(path)
     for old, new in replacements:
@@ -31,7 +36,7 @@ def main() -> None:
     write("package/xenon.desktop", desktop)
 
     wrapper = read("package/helium-wrapper.sh")
-    write("package/xenon-wrapper.sh", wrapper)
+    write_executable("package/xenon-wrapper.sh", wrapper)
 
     appimage_wrapper = read("package/helium-wrapper-appimage.sh")
     appimage_wrapper = appimage_wrapper.replace(
@@ -54,7 +59,7 @@ def main() -> None:
         '"${HERE}"/opt/helium/helium',
         '"${HERE}"/opt/xenon/helium',
     )
-    write("package/xenon-wrapper-appimage.sh", appimage_wrapper)
+    write_executable("package/xenon-wrapper-appimage.sh", appimage_wrapper)
 
     replace_all("scripts/package.sh", [
         ('_app_dir="$_release_dir/Helium.AppDir"',
