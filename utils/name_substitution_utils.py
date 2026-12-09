@@ -14,8 +14,8 @@ REPLACEMENT_REGEXES_STR = [
     (r'(\w+) Remote Desktop', r'\1_unreplace Remote Desktop'),
 
     # main replacement(s)
-    (r'(\b)chrome://', r'\1helium://'),
-    (r'(?:Google )?Chrom(e|ium)(?!\w)', r'Helium'),
+    (r'(\b)xenon://', r'\1xenon://'),
+    (r'(?:Google )?Chrom(e|ium)(?!\w)', r'Xenon'),
 
     # post-replacement cleanup
     (r'((?:Google )?Chrom(e|ium))_unreplace', r'\1'),
