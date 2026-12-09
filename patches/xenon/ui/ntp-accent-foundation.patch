@@ -1,6 +1,6 @@
 --- a/chrome/browser/resources/new_tab_page/app.css
 +++ b/chrome/browser/resources/new_tab_page/app.css
-@@ -611,0 +612,26 @@
+@@ -611,0 +612,33 @@
 +/*
 + * Xenon theme foundation.
 + *
@@ -26,4 +26,11 @@
 +}
 +:host(:not([show-background-image_])) #rhsContent {
 +  background-color: var(--xenon-surface);
++}
++#searchboxContainer {
++  display: flex;
++  justify-content: center;
++  margin: 32px auto 28px;
++  max-width: 560px;
++  width: calc(100% - 48px);
 +}
