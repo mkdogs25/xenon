@@ -12,11 +12,11 @@
        <message name="IDS_BOOKMARKS_ALL_BOOKMARKS_OPEN_SIDE_PANEL" desc="The bookmarks bar menu item which opens the side panel">
 -        Open Side Panel to see All Bookmarks
 +        Open Favourites in Side Panel
-@@ -9062,7 +9062,7 @@
+@@ -9062,3 +9062,3 @@
        <message name="IDS_BOOKMARKS_EMPTY_STATE_TITLE" desc="Title for the bookmarks side panel empty state">
 -        You'll find your bookmarks here
 +        You'll find your favourites here
-@@ -10435,2 +10435,2 @@
+@@ -10435,3 +10435,3 @@
        <message name="IDS_ACCNAME_BOOKMARKS" desc="The accessible name for the Bookmarks toolbar.">
 -        Bookmarks
 +        Favourites
