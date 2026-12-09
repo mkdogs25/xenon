@@ -1,0 +1,12 @@
+--- a/chrome/app/generated_resources.grd
++++ b/chrome/app/generated_resources.grd
+@@ -9834,3 +9834,3 @@
+       <message name="IDS_TOOLTIP_TAB_SEARCH" desc="The tooltip for the Tab Search bubble.">
+-        Search tabs
++        Spaces
+       </message>
+@@ -10507,3 +10507,3 @@
+       <message name="IDS_ACCNAME_TAB_SEARCH" desc="The accessible name for the Tab Search bubble.">
+-        Search tabs
++        Spaces
+       </message>
