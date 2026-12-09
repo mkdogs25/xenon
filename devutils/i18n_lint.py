@@ -19,7 +19,9 @@ sys.path.pop(0)
 
 def normalize_source(name, text):
     """Match inherited translations to renamed Xenon source labels."""
-    if name == 'IDS_BOOKMARKS_ALL_BOOKMARKS':
+    if name == 'IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS':
+        text = text.replace('Clean up other tabs', 'Hibernate other tabs')
+    elif name == 'IDS_BOOKMARKS_ALL_BOOKMARKS':
         text = text.replace('Favourites', 'All Bookmarks')
     elif name == 'IDS_BOOKMARKS_ALL_BOOKMARKS_OPEN_SIDE_PANEL':
         text = text.replace('Open Favourites in Side Panel',
