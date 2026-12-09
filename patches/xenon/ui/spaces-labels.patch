@@ -1,0 +1,24 @@
+--- a/chrome/app/generated_resources.grd
++++ b/chrome/app/generated_resources.grd
+@@ -10119,8 +10119,8 @@
+       <message name="IDS_ORGANIZER_PANEL_TAB_GROUPS" desc="The label on the organizer panel list section corresponding to tab groups.">
+-        Tab groups
++        Spaces
+       </message>
+       <message name="IDS_ORGANIZER_PANEL_CREATE_TAB_GROUP" desc="The label on the organizer panel item to create a tab group.">
+-        Create tab group
++        New space
+       </message>
+@@ -10149,9 +10149,9 @@
+       <message name="IDS_ORGANIZER_PANEL_OPEN_TAB_GROUP" desc="Spoken by screen readers and not visually rendered: accessibility description for an open tab group row (indicated by a filled colored circle icon) under the 'Tab groups' section in the organizer panel.">
+-        Open tab group
++        Open space
+       </message>
+       <message name="IDS_ORGANIZER_PANEL_SAVED_TAB_GROUP" desc="Spoken by screen readers and not visually rendered: accessibility description for a closed/saved tab group row (indicated by an outlined colored circle icon) under the 'Tab groups' section in the organizer panel.">
+-        Saved tab group
++        Saved space
+       </message>
+       <message name="IDS_ORGANIZER_PANEL_TAB_GROUP" desc="Spoken by screen readers and not visually rendered: accessibility label prefix announced before the group name or tab count for a recently closed tab group row under the 'Recently closed' section.">
+-        Tab group
++        Space
+       </message>
