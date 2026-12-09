@@ -8,7 +8,7 @@
 +          Hibernate
 +        </message>
 +        <message name="IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS" desc="The label of the 'Hibernate other tabs' Tab context menu item.">
-+          Hibernate other tabs
++          Clean up other tabs
 +        </message>
          <message name="IDS_TAB_CXMENU_CLOSETAB" desc="The label of the tab context menu item for closing one or more tabs.">
            Close
