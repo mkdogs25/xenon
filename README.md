@@ -16,8 +16,10 @@ The current development branch is `xenon-ui-foundation`; the default
 
 - Privacy and clarity by default, without unnecessary browser chrome.
 - A vertical, rounded tab sidebar with pinned tabs and favourites.
-- Spaces for separating browsing contexts.
-- A calm, customisable new-tab page with shortcuts, wallpaper and accent colour.
+- Spaces built on saved tab groups for separating browsing contexts.
+- Favourites backed by the native bookmarks library.
+- Clean up other tabs by hibernating background tabs without closing them.
+- A calm, customisable new-tab page with a live clock, search, shortcuts, wallpaper and accent colour.
 - Lavender as the default accent, with user-selectable alternatives.
 - A coherent Xenon identity across the browser, settings and Linux packages.
 
