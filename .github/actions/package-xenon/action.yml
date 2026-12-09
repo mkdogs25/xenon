@@ -1,0 +1,58 @@
+name: Package Xenon AppImage and tarball
+description: Package Xenon for Linux and upload unsigned x86-64 artifacts
+
+runs:
+  using: composite
+  steps:
+    - uses: docker/setup-buildx-action@v3
+
+    - name: Download build cache
+      uses: actions/download-artifact@v4
+      with:
+        name: build-cache-${{ env.ARCH }}
+        path: .github/cache/
+
+    - name: Import build cache
+      shell: bash
+      run: bash ./.github/scripts/import-cache.sh
+
+    - name: Package Xenon AppImage with Docker
+      shell: bash
+      env:
+        MAKE_DEB: 0
+      run: bash ./package/docker-package.sh
+
+    - name: List build artifacts
+      shell: bash
+      run: ls -la build/release
+
+    - name: Get version info
+      id: version
+      shell: bash
+      run: |
+        xenon_version=$(python3 "helium-chromium/utils/helium_version.py" --tree "helium-chromium/" --platform-tree "." --print)
+        echo "version=${xenon_version}" >> $GITHUB_OUTPUT
+
+    - name: Upload Xenon AppImage
+      uses: actions/upload-artifact@v4
+      with:
+        name: xenon-${{ steps.version.outputs.version }}-${{ env.ARCH }}-AppImage
+        path: build/release/xenon-${{ steps.version.outputs.version }}-${{ env.ARCH }}.AppImage*
+        if-no-files-found: error
+        compression-level: 0
+
+    - name: Upload Xenon tarball
+      uses: actions/upload-artifact@v4
+      with:
+        name: xenon-${{ steps.version.outputs.version }}-${{ env.ARCH }}-linux
+        path: build/release/xenon-${{ steps.version.outputs.version }}-${{ env.ARCH }}_linux.tar.xz
+        if-no-files-found: error
+        compression-level: 0
+
+    - name: Upload Xenon symbols
+      uses: actions/upload-artifact@v4
+      with:
+        name: xenon-${{ steps.version.outputs.version }}-${{ env.ARCH }}-symbols
+        path: build/release/xenon-${{ steps.version.outputs.version }}-${{ env.ARCH }}_symbols.zip
+        if-no-files-found: error
+        compression-level: 0
