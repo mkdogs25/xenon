@@ -31,13 +31,18 @@ def normalize_source(name, text):
                             "You'll find your bookmarks here")
     else:
         text = text.replace('Favourites', 'Bookmarks')
-    return (text.replace('xenon://', 'helium://')
-                .replace('New space', 'Create tab group')
-                .replace('Saved space', 'Saved tab group')
-                .replace('Open space', 'Open tab group')
-                .replace('Spaces', 'Tab groups')
-                .replace('Space', 'Tab group')
-                .replace('Xenon', 'Helium'))
+    replacements = [
+        ('xenon://', 'helium://'),
+        ('New space', 'Create tab group'),
+        ('Saved space', 'Saved tab group'),
+        ('Open space', 'Open tab group'),
+        ('Spaces', 'Tab groups'),
+        ('Space', 'Tab group'),
+        ('Xenon', 'Helium'),
+    ]
+    for original, translated in replacements:
+        text = text.replace(original, translated)
+    return text
 
 
 def get_placeholders(root):
