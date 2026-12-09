@@ -1,6 +1,6 @@
 --- a/chrome/browser/resources/new_tab_page/app.css
 +++ b/chrome/browser/resources/new_tab_page/app.css
-@@ -678,4 +678,26 @@
+@@ -678,3 +678,28 @@
  :host(:not([show-background-image_])) #rhsContent {
    background-color: var(--color-new-tab-page-background);
  }
