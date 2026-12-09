@@ -60,7 +60,7 @@ def main() -> None:
         ('_update_info="gh-releases-zsync|imputnet|helium-linux|latest|$_app_name-*-$_arch.AppImage.zsync"',
          '_update_info=""'),
         ('cp "$_root_dir/package/helium.desktop" "$_tarball_dir"',
-         'cp "$_root_dir/package/xenon.desktop" "$_tarball_dir"'),
+         'cp "$_root_dir/package/xenon.desktop" "$_tarball_dir"\ncp "$_tarball_dir/product_logo_256.png" "$_tarball_dir/xenon.png"'),
         ('cp "$_root_dir/package/helium-wrapper.sh" "$_tarball_dir/helium-wrapper"',
          'cp "$_root_dir/package/xenon-wrapper.sh" "$_tarball_dir/xenon-wrapper"'),
         ('mkdir -p "$_app_dir/opt/helium/"',
