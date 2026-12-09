@@ -1,6 +1,6 @@
 --- a/chrome/browser/resources/new_tab_page/app.html
 +++ b/chrome/browser/resources/new_tab_page/app.html
-@@ -6,2 +6,27 @@
+@@ -6,2 +6,29 @@
      <div id="rhsContent" @scroll="${this.onRhsContentScroll_}">
 +      <div id="searchboxContainer"
 +          @focusin="${this.onSearchboxContainerFocusin_}"
