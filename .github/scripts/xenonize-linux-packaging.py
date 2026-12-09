@@ -48,8 +48,8 @@ def main() -> None:
         "Before Helium can run", "Before Xenon can run"
     )
     appimage_wrapper = appimage_wrapper.replace(
-        "${HERE}/opt/helium/helium",
-        "${HERE}/opt/xenon/helium",
+        '"${HERE}"/opt/helium/helium',
+        '"${HERE}"/opt/xenon/helium',
     )
     write("package/xenon-wrapper-appimage.sh", appimage_wrapper)
 
