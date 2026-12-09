@@ -92,25 +92,7 @@ def main() -> None:
     )
     write("scripts/package.sh", package_script)
 
-    action = read(".github/actions/package/action.yml")
-    action = action.replace(
-        "Package Xenon as AppImage and tar.xz, upload artifacts",
-        "Package Xenon as AppImage and tar.xz, upload artifacts",
-    )
-    action = action.replace("MAKE_DEB: 1", "MAKE_DEB: 0")
-    action = action.replace("Package and sign AppImage with Docker", "Package Xenon AppImage with Docker")
-    action = action.replace(
-        "bash ./package/docker-package.sh --sign",
-        "bash ./package/docker-package.sh",
-    )
-    action = action.replace("helium-${{ steps.version.outputs.version }}",
-                            "xenon-${{ steps.version.outputs.version }}")
-    action = action.replace("build/release/helium-${{ steps.version.outputs.version }}",
-                            "build/release/xenon-${{ steps.version.outputs.version }}")
-    deb_step = action.find("    - name: Upload .deb artifact")
-    if deb_step != -1:
-        action = action[:deb_step].rstrip() + "\n"
-    write(".github/actions/package/action.yml", action)
+
 
 
 if __name__ == "__main__":
