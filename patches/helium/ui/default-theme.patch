@@ -17,7 +17,7 @@
    }
  
    ClearThemeData(/*reset_all_settings=*/true);
-+  profile_->GetPrefs()->SetBoolean(prefs::kGrayscaleThemeEnabled, true);
++  profile_->GetPrefs()->SetBoolean(prefs::kGrayscaleThemeEnabled, false);
 +
    NotifyThemeChanged();
  }
