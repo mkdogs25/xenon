@@ -22,6 +22,8 @@ def normalize_source(name, text):
     if name == 'IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS':
         text = text.replace('Clean up other tabs', 'Hibernate other tabs')
         text = text.replace('Clean Up Other Tabs', 'Hibernate Other Tabs')
+    elif name in ('IDS_TOOLTIP_TAB_SEARCH', 'IDS_ACCNAME_TAB_SEARCH'):
+        text = text.replace('Spaces', 'Search tabs')
     elif name == 'IDS_BOOKMARKS_ALL_BOOKMARKS':
         text = text.replace('Favourites', 'All Bookmarks')
     elif name == 'IDS_BOOKMARKS_ALL_BOOKMARKS_OPEN_SIDE_PANEL':
