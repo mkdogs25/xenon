@@ -24,11 +24,9 @@ def normalize_source(name, text):
     elif name == 'IDS_BOOKMARKS_ALL_BOOKMARKS':
         text = text.replace('Favourites', 'All Bookmarks')
     elif name == 'IDS_BOOKMARKS_ALL_BOOKMARKS_OPEN_SIDE_PANEL':
-        text = text.replace('Open Favourites in Side Panel',
-                            'Open Side Panel to see All Bookmarks')
+        text = text.replace('Open Favourites in Side Panel', 'Open Side Panel to see All Bookmarks')
     elif name == 'IDS_BOOKMARKS_EMPTY_STATE_TITLE':
-        text = text.replace("You'll find your favourites here",
-                            "You'll find your bookmarks here")
+        text = text.replace("You'll find your favourites here", "You'll find your bookmarks here")
     else:
         text = text.replace('Favourites', 'Bookmarks')
     replacements = [
