@@ -19,8 +19,6 @@ jobs:
   prepare:
     name: Prepare Chromium build
     runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
-    outputs:
-      status: ${{ steps.build.outputs.status }}
     steps:
       - name: Check out Linux build system
         uses: actions/checkout@v4
@@ -62,7 +60,6 @@ jobs:
   build_part_01:
     name: Compile Chromium (part 1/10)
     needs: prepare
-    if: needs.prepare.outputs.status == 'running'
     runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     outputs:
       status: ${{ steps.build.outputs.status }}
