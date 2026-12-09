@@ -1,6 +1,6 @@
 --- a/chrome/browser/resources/new_tab_page/app.css
 +++ b/chrome/browser/resources/new_tab_page/app.css
-@@ -608,3 +608,52 @@
+@@ -608,3 +608,53 @@
  :host(:not([show-background-image_])) #rhsContent {
    background-color: var(--color-new-tab-page-background);
  }
@@ -38,6 +38,7 @@
 +  width: calc(100% - 48px);
 +}
 +#xenon-clock {
++  display: block;
 +  margin: clamp(72px, 13vh, 144px) auto 24px;
 +  text-align: center;
 +  color: var(--cr-primary-text-color);
