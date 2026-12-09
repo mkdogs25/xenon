@@ -303,7 +303,9 @@ jobs:
           ref: ${{ github.sha }}
           path: helium-chromium
           submodules: false
-      - name: Package AppImage, tarball, and Debian package
+      - name: Apply Xenon package branding
+        run: python3 helium-chromium/.github/scripts/xenonize-linux-packaging.py
+      - name: Package Xenon AppImage and tarball
         uses: ./.github/actions/package
         with:
           private_key: ${{ secrets.GPG_PRIVATE_KEY }}
