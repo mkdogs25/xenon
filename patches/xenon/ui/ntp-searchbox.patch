@@ -2,10 +2,10 @@
 +++ b/chrome/browser/resources/new_tab_page/app.html
 @@ -6,2 +6,33 @@
      <div id="rhsContent" @scroll="${this.onRhsContentScroll_}">
-+      <div id="xenon-clock" aria-hidden="true">
++      <time id="xenon-clock">
 +        <div id="xenon-clock-time">${this.xenonClock_}</div>
 +        <div id="xenon-clock-date">${this.xenonClockDate_}</div>
-+      </div>
++      </time>
 +      <div id="searchboxContainer"
 +          @focusin="${this.onSearchboxContainerFocusin_}"
 +          @focusout="${this.onSearchboxContainerFocusout_}">
