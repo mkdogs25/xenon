@@ -19,7 +19,13 @@ sys.path.pop(0)
 
 def normalize_brand(text):
     """Match inherited Helium translation keys to Xenon source strings."""
-    return text.replace('xenon://', 'helium://').replace('Xenon', 'Helium')
+    return (text.replace('xenon://', 'helium://')
+                .replace('New space', 'Create tab group')
+                .replace('Saved space', 'Saved tab group')
+                .replace('Open space', 'Open tab group')
+                .replace('Spaces', 'Tab groups')
+                .replace('Space', 'Tab group')
+                .replace('Xenon', 'Helium'))
 
 
 def get_placeholders(root):
