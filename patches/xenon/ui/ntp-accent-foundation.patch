@@ -1,6 +1,6 @@
 --- a/chrome/browser/resources/new_tab_page/app.css
 +++ b/chrome/browser/resources/new_tab_page/app.css
-@@ -611,0 +612,33 @@
+@@ -611,0 +612,49 @@
 +/*
 + * Xenon theme foundation.
 + *
@@ -33,4 +33,20 @@
 +  margin: 32px auto 28px;
 +  max-width: 560px;
 +  width: calc(100% - 48px);
++}
++#xenon-clock {
++  margin: clamp(72px, 13vh, 144px) auto 24px;
++  text-align: center;
++  color: var(--cr-primary-text-color);
++}
++#xenon-clock-time {
++  font-size: clamp(56px, 8vw, 96px);
++  font-weight: 600;
++  letter-spacing: -0.06em;
++  line-height: 1;
++}
++#xenon-clock-date {
++  margin-top: 12px;
++  font-size: 15px;
++  color: var(--cr-secondary-text-color);
 +}
