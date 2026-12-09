@@ -4,7 +4,7 @@
          <message name="IDS_APP_MENU_SEARCH_BOOKMARKS_HEADER" desc="Section header for bookmark matches in the App Menu search results.">
 -          Bookmarks
 +          Favourites
-@@ -8999,7 +8999,7 @@
+@@ -8999,5 +8999,5 @@
        <message name="IDS_BOOKMARKS_ALL_BOOKMARKS" desc="The name of the root bookmarks folder as displayed to the user">
 -        All Bookmarks
 +        Favourites
