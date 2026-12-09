@@ -1,8 +1,8 @@
 --- a/chrome/app/generated_resources.grd
 +++ b/chrome/app/generated_resources.grd
 @@ -11664,6 +11664,12 @@ Check your passwords anytime in <ph name
-         <message name="IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS" desc="The label of the 'Hibernate other tabs' Tab context menu item.">
-           Hibernate other tabs
+         <message name="IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS" desc="The label of the 'Clean up other tabs' Tab context menu item.">
+           Clean up other tabs
          </message>
 +        <message name="IDS_TAB_CXMENU_COPY_URL" desc="The label of the 'Copy URL' Tab context menu item.">
 +          Copy URL
@@ -14,8 +14,8 @@
            Close
          </message>
 @@ -11803,6 +11809,12 @@ Check your passwords anytime in <ph name
-         <message name="IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS" desc="In Title Case: The label of the 'Hibernate Other Tabs' Tab context menu item.">
-           Hibernate Other Tabs
+         <message name="IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS" desc="In Title Case: The label of the 'Clean Up Other Tabs' Tab context menu item.">
+           Clean Up Other Tabs
          </message>
 +        <message name="IDS_TAB_CXMENU_COPY_URL" desc="In Title Case: The label of the 'Copy URL' Tab context menu item.">
 +          Copy URL
