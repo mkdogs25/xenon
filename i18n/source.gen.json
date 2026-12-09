@@ -1105,6 +1105,42 @@
     "message": "Spacious"
   },
   {
+    "name": "IDS_ORGANIZER_PANEL_TAB_GROUPS",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "The label on the organizer panel list section corresponding to tab groups.",
+    "message": "Spaces"
+  },
+  {
+    "name": "IDS_ORGANIZER_PANEL_CREATE_TAB_GROUP",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "The label on the organizer panel item to create a tab group.",
+    "message": "New space"
+  },
+  {
+    "name": "IDS_ORGANIZER_PANEL_OPEN_TAB_GROUP",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "Spoken by screen readers and not visually rendered: accessibility description for an open tab group row (indicated by a filled colored circle icon) under the 'Tab groups' section in the organizer panel.",
+    "message": "Open space"
+  },
+  {
+    "name": "IDS_ORGANIZER_PANEL_SAVED_TAB_GROUP",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "Spoken by screen readers and not visually rendered: accessibility description for a closed/saved tab group row (indicated by an outlined colored circle icon) under the 'Tab groups' section in the organizer panel.",
+    "message": "Saved space"
+  },
+  {
+    "name": "IDS_ORGANIZER_PANEL_TAB_GROUP",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "Spoken by screen readers and not visually rendered: accessibility label prefix announced before the group name or tab count for a recently closed tab group row under the 'Recently closed' section.",
+    "message": "Space"
+  },
+  {
+    "name": "IDS_BOOKMARKS_ALL_BOOKMARKS",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "The name of the root bookmarks folder as displayed to the user",
+    "message": "Favourites"
+  },
+  {
     "name": "IDS_SETTINGS_HIBERNATED_APPEARANCE_LABEL",
     "source": "chrome/app/settings_strings.grdp",
     "context": "Label for a performance setting that controls whether hibernated tabs are visually differentiated.",
