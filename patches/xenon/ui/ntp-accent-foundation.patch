@@ -1,6 +1,6 @@
 --- a/chrome/browser/resources/new_tab_page/app.css
 +++ b/chrome/browser/resources/new_tab_page/app.css
-@@ -611,0 +612,23 @@
+@@ -611,0 +612,26 @@
 +/*
 + * Xenon theme foundation.
 + *
@@ -23,4 +23,7 @@
 +  --add-shortcut-foreground-color: var(--xenon-accent-foreground);
 +  --tile-background-color: color-mix(in srgb, var(--xenon-accent) 24%,
 +      var(--xenon-surface));
++}
++:host(:not([show-background-image_])) #rhsContent {
++  background-color: var(--xenon-surface);
 +}
