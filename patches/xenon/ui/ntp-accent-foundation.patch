@@ -1,31 +1,28 @@
 --- a/chrome/browser/resources/new_tab_page/app.css
 +++ b/chrome/browser/resources/new_tab_page/app.css
-@@ -608,3 +608,28 @@
- :host(:not([show-background-image_])) #rhsContent {
-   background-color: var(--color-new-tab-page-background);
- }
-+
-+/*
-+ * Xenon theme foundation.
-+ *
-+ * Keep the page surface warm and neutral while deriving interactive surfaces
-+ * from Chromium's active New Tab Page theme colours. These tokens follow the
-+ * browser's selected accent/theme instead of hard-coding Xenon's default
-+ * lavender into individual components.
-+ */
-+:host {
-+  --xenon-accent: var(--color-new-tab-page-add-shortcut-background,
-+      var(--cr-fallback-color-primary));
-+  --xenon-accent-foreground: var(--color-new-tab-page-add-shortcut-foreground,
-+      var(--cr-fallback-color-on-primary));
-+  --xenon-surface: #f1e8df;
-+  --xenon-sidebar-surface: color-mix(in srgb, var(--xenon-accent) 28%,
-+      var(--xenon-surface));
-+}
-+
-+cr-most-visited {
-+  --add-shortcut-background-color: var(--xenon-accent);
-+  --add-shortcut-foreground-color: var(--xenon-accent-foreground);
-+  --tile-background-color: color-mix(in srgb, var(--xenon-accent) 24%,
-+      var(--xenon-surface));
-+}
+@@ -611,0 +612,25 @@
+
+/*
+ * Xenon theme foundation.
+ *
+ * Keep the page surface warm and neutral while deriving interactive surfaces
+ * from Chromium's active New Tab Page theme colours. These tokens follow the
+ * browser's selected accent/theme instead of hard-coding Xenon's default
+ * lavender into individual components.
+ */
+:host {
+  --xenon-accent: var(--color-new-tab-page-add-shortcut-background,
+      var(--cr-fallback-color-primary));
+  --xenon-accent-foreground: var(--color-new-tab-page-add-shortcut-foreground,
+      var(--cr-fallback-color-on-primary));
+  --xenon-surface: #f1e8df;
+  --xenon-sidebar-surface: color-mix(in srgb, var(--xenon-accent) 28%,
+      var(--xenon-surface));
+}
+
+cr-most-visited {
+  --add-shortcut-background-color: var(--xenon-accent);
+  --add-shortcut-foreground-color: var(--xenon-accent-foreground);
+  --tile-background-color: color-mix(in srgb, var(--xenon-accent) 24%,
+      var(--xenon-surface));
+}
