@@ -1,6 +1,9 @@
 --- a/chrome/browser/resources/new_tab_page/app.css
 +++ b/chrome/browser/resources/new_tab_page/app.css
-@@ -611,0 +612,49 @@
+@@ -608,3 +608,52 @@
+ :host(:not([show-background-image_])) #rhsContent {
+   background-color: var(--color-new-tab-page-background);
+ }
 +/*
 + * Xenon theme foundation.
 + *
