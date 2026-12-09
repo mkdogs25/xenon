@@ -288,7 +288,7 @@ jobs:
   package:
     name: Package Xenon AppImage and tarball
     needs: build_part_10
-    if: ${{ !cancelled() && !failure() && needs.build_part_10.result == 'success' }}
+    if: ${{ !cancelled() && !failure() && contains(fromJSON('["success", "skipped"]'), needs.build_part_10.result) }}
     runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
