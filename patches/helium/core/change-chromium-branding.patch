@@ -16,7 +16,7 @@
 +PRODUCT_INSTALLER_FULLNAME=Xenon Installer
 +PRODUCT_INSTALLER_SHORTNAME=Xenon Installer
 +COPYRIGHT=Copyright @LASTCHANGE_YEAR@ The Xenon Authors. All rights reserved.
-+MAC_BUNDLE_ID=com.mahathi.xenon
++MAC_BUNDLE_ID=com.xenon.browser
  MAC_CREATOR_CODE=Cr24
 -MAC_TEAM_ID=
 +MAC_TEAM_ID=S4Q33XPHB4
