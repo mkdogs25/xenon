@@ -327,7 +327,7 @@
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
     "source": "chrome/app/generated_resources.grd",
     "context": "The label of the 'Hibernate other tabs' Tab context menu item.",
-    "message": "Hibernate other tabs"
+    "message": "Clean up other tabs"
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
