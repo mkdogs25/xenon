@@ -17,6 +17,11 @@ from i18n_apply import to_xtb_message # pylint: disable=wrong-import-position
 sys.path.pop(0)
 
 
+def normalize_brand(text):
+    """Match inherited Helium translation keys to Xenon source strings."""
+    return text.replace('xenon://', 'helium://').replace('Xenon', 'Helium')
+
+
 def get_placeholders(root):
     """Return placeholder names and argument bindings, ignoring their order."""
     return sorted((node.get('name'), node.text) for node in root.iter('ph'))
@@ -47,7 +52,7 @@ def main():
 
     with open(I18N_DIR / 'source.gen.json', encoding='utf-8') as file:
         source = json.load(file)
-    source_by_key = {(s['name'], s['message']): s for s in source}
+    source_by_key = {(s['name'], normalize_brand(s['message'])): s for s in source}
 
     for path in sorted((I18N_DIR / 'translations').glob('*.json')):
         with open(path, encoding='utf-8') as file:
@@ -63,7 +68,7 @@ def main():
                 errors += 1
                 continue
 
-            key = (entry['name'], entry['source'])
+            key = (entry['name'], normalize_brand(entry['source']))
             source_entry = source_by_key.get(key)
             if source_entry is None:
                 print(f'{path.name}[{i}] ({entry["name"]}): '
