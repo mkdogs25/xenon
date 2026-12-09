@@ -73,8 +73,8 @@ def main() -> None:
          'cp "$_root_dir/package/xenon-wrapper-appimage.sh" "$_app_dir/AppRun"'),
         ('for out in "$_app_dir/helium.png" "${_app_dir}/usr/share/icons/hicolor/256x256/apps/helium.png"; do',
          'for out in "$_app_dir/xenon.png" "${_app_dir}/usr/share/icons/hicolor/256x256/apps/xenon.png"; do'),
-        ('"$ _app_dir/opt/helium/product_logo_256.png"',
-         '"$_app_dir/opt/xenon/product_logo_256.png"'),
+        ('cp "${_app_dir}/opt/helium/product_logo_256.png" "$out"',
+         'cp "${_app_dir}/opt/xenon/product_logo_256.png" "$out"'),
         ('export APPIMAGETOOL_APP_NAME="Helium"',
          'export APPIMAGETOOL_APP_NAME="Xenon"'),
     ])
