@@ -1,0 +1,32 @@
+--- a/chrome/browser/resources/new_tab_page/app.ts
++++ b/chrome/browser/resources/new_tab_page/app.ts
+@@ -492,1 +492,3 @@
+   protected accessor rhsWidth_: number|null = null;
++  protected accessor xenonClock_: string = '';
++  protected accessor xenonClockDate_: string = '';
+@@ -516,1 +518,2 @@
+   private rhsWrapperResizeObserver_: ResizeObserver|null = null;
++  private xenonClockTimer_: number|null = null;
+@@ -572,4 +575,10 @@
+     window.navigator.virtualKeyboard.overlaysContent = true;
+   }
+ 
++  private updateXenonClock_() {
++    const now = new Date();
++    this.xenonClock_ = new Intl.DateTimeFormat(undefined, {hour: 'numeric', minute: '2-digit'}).format(now);
++    this.xenonClockDate_ = new Intl.DateTimeFormat(undefined, {weekday: 'long', month: 'long', day: 'numeric'}).format(now);
++  }
++
+   override connectedCallback() {
+@@ -575,2 +584,4 @@
+   override connectedCallback() {
+     super.connectedCallback();
++    this.updateXenonClock_();
++    this.xenonClockTimer_ = window.setInterval(() => this.updateXenonClock_(), 1000);
+@@ -696,2 +707,6 @@
+   override disconnectedCallback() {
+     super.disconnectedCallback();
++    if (this.xenonClockTimer_ !== null) {
++      window.clearInterval(this.xenonClockTimer_);
++      this.xenonClockTimer_ = null;
++    }
