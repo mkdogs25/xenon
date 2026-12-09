@@ -42,6 +42,9 @@ def main() -> None:
         "helium-appimage", "xenon-appimage"
     )
     appimage_wrapper = appimage_wrapper.replace(
+        "the Helium AppImage", "the Xenon AppImage"
+    )
+    appimage_wrapper = appimage_wrapper.replace(
         "Helium has detected", "Xenon has detected"
     )
     appimage_wrapper = appimage_wrapper.replace(
