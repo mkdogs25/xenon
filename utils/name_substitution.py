@@ -3,7 +3,7 @@
 # Copyright 2025 The Helium Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Script to replace instances of Chrome/Chromium with Xenon"""
+"""Script to replace Chromium and Helium product strings with Xenon"""
 
 from concurrent.futures import ProcessPoolExecutor
 from tarfile import TarInfo
@@ -22,6 +22,8 @@ def replacement_sanity():
     """Sanity check to ensure replacement regexes are working as intended"""
     before_after = [
         ('chrome://about', 'xenon://about'),
+        ('helium://about', 'xenon://about'),
+        ('Helium Browser', 'Xenon Browser'),
         ('Chrome Root Program', 'Chrome Root Program'),
         (' Chrome  ', ' Xenon  '),
         ('Chrome Web Store', 'Chrome Web Store'),
