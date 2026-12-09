@@ -1135,6 +1135,18 @@
     "message": "Space"
   },
   {
+    "name": "IDS_TOOLTIP_TAB_SEARCH",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "The tooltip for the Tab Search bubble.",
+    "message": "Spaces"
+  },
+  {
+    "name": "IDS_ACCNAME_TAB_SEARCH",
+    "source": "chrome/app/generated_resources.grd",
+    "context": "The accessible name for the Tab Search bubble.",
+    "message": "Spaces"
+  },
+  {
     "name": "IDS_BOOKMARKS_ALL_BOOKMARKS",
     "source": "chrome/app/generated_resources.grd",
     "context": "The name of the root bookmarks folder as displayed to the user",
