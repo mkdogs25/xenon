@@ -1,22 +1,7 @@
 --- a/chrome/app/generated_resources.grd
 +++ b/chrome/app/generated_resources.grd
-@@ -1437,2 +1437,2 @@
-         <message name="IDS_APP_MENU_SEARCH_BOOKMARKS_HEADER" desc="Section header for bookmark matches in the App Menu search results.">
--          Bookmarks
-+          Favourites
-@@ -8999,5 +8999,5 @@
+@@ -8999,3 +8999,3 @@
        <message name="IDS_BOOKMARKS_ALL_BOOKMARKS" desc="The name of the root bookmarks folder as displayed to the user">
 -        All Bookmarks
 +        Favourites
        </message>
-       <message name="IDS_BOOKMARKS_ALL_BOOKMARKS_OPEN_SIDE_PANEL" desc="The bookmarks bar menu item which opens the side panel">
--        Open Side Panel to see All Bookmarks
-+        Open Favourites in Side Panel
-@@ -9062,2 +9062,2 @@
-       <message name="IDS_BOOKMARKS_EMPTY_STATE_TITLE" desc="Title for the bookmarks side panel empty state">
--        You'll find your bookmarks here
-+        You'll find your favourites here
-@@ -10435,2 +10435,2 @@
-       <message name="IDS_ACCNAME_BOOKMARKS" desc="The accessible name for the Bookmarks toolbar.">
--        Bookmarks
-+        Favourites
